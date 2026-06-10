@@ -1,0 +1,214 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+.page {
+    padding-inline: 34px;
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+    background: radial-gradient(circle at top,
+            #0f4dff 0%, #0727b8 35%, #03147a 70%, #020c4f 100%);
+    overflow: hidden;
+}
+
+.page::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    background-size: 50px 50px;
+    pointer-events: none;
+}
+
+.page::after {
+    content: '';
+    position: relative;
+    inset: 0;
+    background: radial-gradient(circle at center, rgba(0, 183, 255, 0.15), transparent 70%);
+    pointer-events: none;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 29px;
+
+    img {
+        position: relative;
+        width: 202px;
+        height: 65px;
+    }
+}
+
+.header__btn-home {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 9px 21px;
+    gap: 9px;
+    background-color: #0439ff;
+    border: 1px solid #2cb9ff;
+    border-radius: 10px;
+    font-size: 15px;
+    text-decoration: none;
+    color: #fff;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-shadow: 0px 4px 8px rgba(206, 89, 55, 0.25);
+
+    img {
+        width: 20px;
+        height: 20px;
+    }
+}
+
+.about__titulo-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 19px;
+    color: #fff;
+    letter-spacing: 2.5px;
+    text-shadow: 0px 4px 8px #00000040;
+    font-size: 22px;
+    gap: 29px;
+}
+
+.about__linha {
+    width: 66px;
+    height: 2px;
+    background-color: #16BDFC;
+    box-shadow: 0px 0px 5px 1px #16BDFC;
+
+}
+
+.about__layout {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin-top: 30px;
+    gap: 15%;
+}
+
+.about__nav {
+    padding-inline: 55px;
+    display: flex;
+    flex-direction: column;
+    gap: 49px;
+}
+
+.about__nav-item {
+    padding: 19px 31px;
+    color: #fff;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-shadow: 0px 4px 8px #00000040;
+    white-space: nowrap;
+}
+
+.about__card {
+    position: relative;
+    display: flex;
+    width: 100%;
+    height: 100%;
+    background: #002dbe;
+    border: 1px inset #16BDFC;
+    border-radius: 20px;
+    box-shadow: 0px 4px 10px 0px rgba(0, 0, 0, 0.25);
+
+    img {
+        width: 80%;
+        height: 80%;
+        margin-left: 20px;
+        margin-top: 20px;
+    }
+}
+
+.about__card-texto {
+    margin-left: 34px
+}
+
+.about__card-titulo {
+    font-size: 32px;
+    display: flex;
+    flex-direction: column;
+    color: #fff;
+    letter-spacing: 2px;
+    margin-top: 20px;
+
+    span {
+        color: #16BDFC;
+    }
+}
+
+.about__card-descricao {
+    font-size: 16px;
+    width: 80%;
+    color: #fff;
+    letter-spacing: 3%;
+    margin-top: 45px;
+    font-weight: 500;
+}
+
+.about__card-lista {
+    margin-top: 65px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    list-style: none;
+    gap: 12px;
+    color: #fff;
+    font-weight: 300;
+    font-size: 16px;
+}
+
+.features {
+    width: 100%;
+    display: flex;
+    margin-top: 40px;
+}
+
+.features__item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: #fff;
+}
+
+.features__icone {
+    background: linear-gradient(180deg, rgba(1, 107, 253, 1) 0%,
+            rgba(0, 63, 213, 1) 100%);
+    padding: 15px 12px;
+    border-radius: 47%;
+    align-items: center;
+    justify-content: center;
+}
+
+.features__titulo {
+    font-weight: bold;
+    letter-spacing: 3%;
+}
+
+.features__descricao {
+    font-size: 14px;
+    width: 80%;
+    text-align: center;
+    letter-spacing: 5%;
+}
+
+.features__item:not(:last-child) {
+    border-right: 1px solid rgba(255, 255, 255, 0.2);
+}

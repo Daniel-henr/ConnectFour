@@ -1,0 +1,127 @@
+* {
+		margin: 0;
+		padding: 0;
+		box-sizing: border-box;
+		font-family: 'Poppins', sans-serif;
+	}
+
+	.home {
+		position: relative;
+		min-height: 100vh;
+		width: 100%;
+		background: radial-gradient(circle at top, #0f4dff 0%, #0727b8 35%, #03147a 70%, #020c4f 100%);
+		display: flex;
+		justify-content: center;
+		overflow: hidden;
+	}
+
+	.home::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+
+		background-image:
+			linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+			linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+
+		background-size: 50px 50px;
+
+		pointer-events: none;
+	}
+	.home::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background: radial-gradient(circle at center, rgba(0, 183, 255, 0.25), transparent 60%);
+		pointer-events: none;
+	}
+
+	.container {
+		position: relative;
+		z-index: 2;
+	}
+
+	.logo {
+		justify-content: center;
+		padding-bottom: 1vh;
+		margin-top: 57px;
+	}
+
+	.logo img {
+		width: 644px;
+		height: 207px;
+	}
+
+	.slogan-container {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 1.5rem;
+	}
+
+	.slogan-line {
+		height: 2px;
+		width: 127px;
+		background-color: #019ff1;
+		box-shadow: 0px 0px 8px 1px rgba(0, 160, 243, 1);
+	}
+
+	.slogan {
+		color: white;
+		font-size: 20px;
+		flex-shrink: 1;
+		letter-spacing: 15%;
+		text-transform: uppercase;
+		text-align: center;
+		font-weight: normal;
+		flex-basis: auto;
+	}
+
+	.botoes {
+		padding-top: 6rem;
+		justify-self: center;
+		display: flex;
+		flex-direction: column;
+	}
+
+	.botoes a {
+		color: white;
+		text-decoration: none;
+		font-size: 5vh;
+		letter-spacing: 0.5vh;
+		font-weight: 700;
+		text-transform: uppercase;
+		text-shadow: 0px 4px 8px rgba(0, 0, 0, 0.25);
+		width: 450px;
+		height: 89px;
+		align-items: center;
+		border-radius: 29px;
+		border: #2cb9ff solid 0.1rem;
+	}
+
+	.start-game {
+		display: inline-flex;
+		background: linear-gradient(180deg, rgba(0, 168, 252, 1) 0%, rgba(0, 106, 171, 1) 100%);
+		justify-content: center;
+		margin-bottom: 3.9vh;
+		box-shadow: 0px 4px 0px rgba(0, 0, 0, 0.19);
+		box-shadow: 0px 12px 7px rgba(0, 0, 0, 0.25);
+	}
+
+	.start-game img {
+		width: 2.25rem;
+		margin-right: 17px;
+	}
+	.about-us img {
+		width: 2.75rem;
+		height: 2.75rem;
+		margin-right: 17px;
+	}
+
+	.about-us {
+		background-color: #0439ff;
+		box-shadow: 0px 4px 7px rgba(0, 0, 0, 0.35);
+		box-shadow: inset 0px -3px 0px 0px rgba(0, 0, 0, 0.25);
+		justify-content: center;
+		display: inline-flex;
+	}
