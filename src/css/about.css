@@ -98,6 +98,8 @@
 }
 
 .about__nav {
+    align-self: flex-start;
+    margin-top: 7%;
     padding-inline: 55px;
     display: flex;
     flex-direction: column;

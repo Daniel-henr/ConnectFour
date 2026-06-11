@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
 	//css
 	import '../../css/game.css';
 	
@@ -12,19 +12,36 @@
 	import ball from '$lib/assets/Component 23.svg';
 
 	//assets - icons
-	import home from '$lib/assets/icons/Vector.svg';
 	import restart from '$lib/assets/icons/Restart.svg';
 	import flag from '$lib/assets/icons/Flag.svg';
+
+	//instruction logic
+	let modalOpen = $state(false);
+	let closing = $state(false);
+
+	function openModal() {
+		modalOpen = true;
+		closing = false;
+	}
+
+	function closeModal() {
+		closing = true;
+		setTimeout(() => {
+			modalOpen = false;
+			closing = false;
+		}, 350); // Match the animation duration
+	}
 </script>
 
 <main class="home">
 	<div class="container">
 		<header class="top">
+		<a href="/" rel="external" class="logo" >
 			<img src={logo} alt="Connect Four Logo" class="logo" />
-			<a href="/" rel="external" class="btn-home">
-				<img src={home} alt="Home Icon" />
-				<span>home</span>
-			</a>
+		</a>
+			<button onclick={openModal} class="btn-home" >
+				<span>Instructions</span>
+			</button>
 		</header>
 
 		<section class="game-content">
@@ -62,7 +79,7 @@
 			</div>
 
 			<footer class="game-options">
-				<button class="btn btn-player-1">
+				<button class="btn btn-player-1" id="btn-loss-player-1">
 					<img src={flag} alt="Flag Icon" />
 					<span>FORFEIT</span>
 				</button>
@@ -70,11 +87,32 @@
 					<img src={restart} alt="Restart Icon" />
 					<span>RESTART</span>
 				</button>
-				<button class="btn btn-player-2">
+				<button class="btn btn-player-2" id="btn-loss-player-2">
 					<img src={flag} alt="Flag Icon" />
 					<span>FORFEIT</span>
 				</button>
 			</footer>
 		</section>
 	</div>
+	{#if modalOpen}
+	<div class="modal-overlay" onclick={closeModal}>
+	<div class="modal" class:closing={closing} onclick={(e) => e.stopPropagation()}>
+		<h2>How to play</h2>
+		<ul>
+			<li>
+				<p>Two players take turns dropping pieces into the grid — one plays red, the other yellow.</p>
+			</li>
+			<li>
+				<p>Choose a column and your piece will fall to the lowest available row.</p>
+			</li>
+			<li>
+				<p>Be the first to connect 4 pieces horizontally, vertically or diagonally to win.</p>
+			</li>
+			<li>
+				<p>If the grid fills up with no winner, the game ends in a draw.</p>
+			</li>
+		</ul>
+	</div>
+	</div>
+	{/if}
 </main>
