@@ -1,6 +1,7 @@
 <script lang="ts">
     //css
 	import '../../css/about.css';
+	import '../../css/animation.css';
 
     //assets - images
 	import logo from '../../lib/assets/Component 14.png';
@@ -43,8 +44,8 @@
 <div class="page">
 	<!-- Barra superior -->
 	<header class="header">
-		<img src={logo} alt="Logo Connect Four" class="header__logo" />
-		<a href="/" rel="external" class="header__btn-home">
+		<img src={logo} alt="Logo Connect Four" class="header__logo animate" />
+		<a href="/" rel="external" class="header__btn-home animate">
 			<img src={home} alt="" aria-hidden="true" />
 			<span>HOME</span>
 		</a>
@@ -53,7 +54,7 @@
 	<!-- Conteúdo principal -->
 	<main class="about">
 		<!-- Título da seção -->
-		<div class="about__titulo-wrapper">
+		<div class="about__titulo-wrapper animate">
 			<div class="about__linha"></div>
 			<h1 class="about__titulo">SOBRE NÓS</h1>
 			<div class="about__linha"></div>
@@ -62,7 +63,7 @@
 		<!-- Layout: nav lateral + conteúdo -->
 		<div class="about__layout">
 			<!-- Navegação entre abas -->
-			<nav class="about__nav">
+			<nav class="about__nav animate">
 				<button
 					class="about__nav-item"
 					class:about__nav-item--ativo={abaAtiva === 'sobre'}
@@ -83,7 +84,7 @@
 			<section class="about__conteudo">
 				{#if abaAtiva === 'sobre'}
 					<!-- Card principal -->
-					<article class="about__card">
+					<article class="about__card animate">
 						<img src={grid} alt="Tabuleiro do Connect Four" class="about__card-imagem" />
 						<div class="about__card-texto">
 							<h2 class="about__card-titulo">
@@ -105,7 +106,7 @@
 					</article>
 
 					<!-- Features inferiores -->
-					<div class="features">
+					<div class="features animate">
 						{#each features as feature (feature.id)}
 							<div class="features__item">
 								<img src={feature.icon} alt={feature.alt} class="features__icone" />
